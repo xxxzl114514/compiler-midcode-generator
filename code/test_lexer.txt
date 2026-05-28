@@ -1,0 +1,39 @@
+fn test_func_123() -> i32 {
+    let mut _var_num99 = 100;
+    let ____: i32 = 20;
+    let res_total = _var_num99 + ____ * 5 / 2 - 8;
+    let ptr_ref = &_var_num99;
+    let deref_val = *ptr_ref;
+
+    if deref_val == 100 { }
+    if deref_val > 50 { }
+    if deref_val >= 100 { }
+    if deref_val < 200 { }
+    if deref_val <= 200 { }
+    if deref_val != 50 { }
+
+    while _var_num99 < 200 {
+        _var_num99 = _var_num99 + 1 - 0;
+        continue;
+    }
+
+    loop {
+        break;
+    }
+
+    for idx_01 in 0..10 {
+        let arr_list45: [i32; 3] = [1, 2, 3];
+        let item_data = arr_list45[idx_01].field_66;
+    }
+
+    return 0;
+}
+
+// µ¥ĞĞ×¢ÊÍ²âÊÔ
+/*
+¶àĞĞ×¢ÊÍ²âÊÔ
+*/
+let demo_id_456: i32 = 999;
+let param_abc, param_123;
+#
+let a = 1;

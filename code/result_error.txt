@@ -1,0 +1,24 @@
+================================================================================
+  Semantic Analysis Report
+================================================================================
+
+  Errors (13):
+--------------------------------------------------------------------------------
+  [1] Error: Use of undeclared variable 'x'
+  [2] Error: Variable 'a' already declared in this scope
+  [3] Error: Cannot assign to immutable variable 'a'
+  [4] Error: Type mismatch in declaration of 'c': declared as i32 but initialized with &i32
+  [5] Error: Call to undeclared function 'nonexistent'
+  [6] Error: Function 'add_two' expects 2 argument(s), but 3 were provided
+  [7] Error: 'break' statement used outside of a loop
+  [8] Error: 'continue' statement used outside of a loop
+  [9] Error: Function 'test_return_type_mismatch' expects return type i32 but returning &i32
+  [10] Error: Function 'test_missing_return' has return type 'i32' but no return statement found
+  [11] Error: Invalid operand type &i32 in arithmetic expression (expected i32)
+  [12] Error: Cannot dereference non-reference type i32 (use * only on &i32 or &mut i32)
+  [13] Error: Cannot borrow immutable variable 'a' as mutable
+
+  Warnings (1):
+--------------------------------------------------------------------------------
+  [1] Warning: Variable 'a' may be used before initialization
+================================================================================

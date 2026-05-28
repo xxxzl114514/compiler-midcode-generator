@@ -1,0 +1,407 @@
+@@@IR@@@
+
+==============================================================================================================
+  Intermediate Code (Quadruple - TAC)
+==============================================================================================================
+No   Opcode        arg1                          arg2                          result             Instruction
+--------------------------------------------------------------------------------------------------------------
+1    func_begin    program_1_1                   -                             -                  func_begin program_1_1:
+2    ;             Function program_1_1 begin    -                             -                  ; Function program_1_1 begin
+3    ret           -                             -                             -                  return
+4    func_end      program_1_1                   -                             -                  func_end program_1_1
+5    ;             Function program_1_1 end      -                             -                  ; Function program_1_1 end
+6    func_begin    program_1_2                   -                             -                  func_begin program_1_2:
+7    ;             Function program_1_2 begin    -                             -                  ; Function program_1_2 begin
+8    ret           -                             -                             -                  return
+9    func_end      program_1_2                   -                             -                  func_end program_1_2
+10   ;             Function program_1_2 end      -                             -                  ; Function program_1_2 end
+11   func_begin    program_1_3                   -                             -                  func_begin program_1_3:
+12   ;             Function program_1_3 begin    -                             -                  ; Function program_1_3 begin
+13   ;             return                        -                             -                  ; return
+14   ret           -                             -                             -                  return
+15   func_end      program_1_3                   -                             -                  func_end program_1_3
+16   ;             Function program_1_3 end      -                             -                  ; Function program_1_3 end
+17   func_begin    program_1_4                   -                             -                  func_begin program_1_4:
+18   ;             Function program_1_4 begin    -                             -                  ; Function program_1_4 begin
+19   ret           -                             -                             -                  return
+20   func_end      program_1_4                   -                             -                  func_end program_1_4
+21   ;             Function program_1_4 end      -                             -                  ; Function program_1_4 end
+22   func_begin    program_1_5                   -                             -                  func_begin program_1_5:
+23   ;             Function program_1_5 begin    -                             -                  ; Function program_1_5 begin
+24   ;             return                        -                             -                  ; return
+25   ret           1                             -                             -                  return 1
+26   func_end      program_1_5                   -                             -                  func_end program_1_5
+27   ;             Function program_1_5 end      -                             -                  ; Function program_1_5 end
+28   func_begin    program_2_1                   -                             -                  func_begin program_2_1:
+29   ;             Function program_2_1 begin    -                             -                  ; Function program_2_1 begin
+30   decl_noinit   -                             -                             a                  decl a
+31   decl_noinit   -                             -                             b                  decl b
+32   ret           -                             -                             -                  return
+33   func_end      program_2_1                   -                             -                  func_end program_2_1
+34   ;             Function program_2_1 end      -                             -                  ; Function program_2_1 end
+35   func_begin    program_2_2                   -                             -                  func_begin program_2_2:
+36   ;             Function program_2_2 begin    -                             -                  ; Function program_2_2 begin
+37   =             32                            -                             a                  a = 32
+38   ret           -                             -                             -                  return
+39   func_end      program_2_2                   -                             -                  func_end program_2_2
+40   ;             Function program_2_2 end      -                             -                  ; Function program_2_2 end
+41   func_begin    program_2_3                   -                             -                  func_begin program_2_3:
+42   ;             Function program_2_3 begin    -                             -                  ; Function program_2_3 begin
+43   decl          1                             -                             a                  decl a = 1
+44   decl          1                             -                             b                  decl b = 1
+45   ret           -                             -                             -                  return
+46   func_end      program_2_3                   -                             -                  func_end program_2_3
+47   ;             Function program_2_3 end      -                             -                  ; Function program_2_3 end
+48   func_begin    program_3_1                   -                             -                  func_begin program_3_1:
+49   ;             Function program_3_1 begin    -                             -                  ; Function program_3_1 begin
+50   ret           -                             -                             -                  return
+51   func_end      program_3_1                   -                             -                  func_end program_3_1
+52   ;             Function program_3_1 end      -                             -                  ; Function program_3_1 end
+53   func_begin    program_3_2                   -                             -                  func_begin program_3_2:
+54   ;             Function program_3_2 begin    -                             -                  ; Function program_3_2 begin
+55   <             1                             2                             t1                 t1 = 1<2
+56   decl          t1                            -                             a                  decl a = t1
+57   >             3                             4                             t2                 t2 = 3>4
+58   decl          t2                            -                             b                  decl b = t2
+59   <=            5                             6                             t3                 t3 = 5<=6
+60   decl          t3                            -                             c                  decl c = t3
+61   >=            7                             8                             t4                 t4 = 7>=8
+62   decl          t4                            -                             d                  decl d = t4
+63   ==            9                             10                            t5                 t5 = 9==10
+64   decl          t5                            -                             e                  decl e = t5
+65   !=            11                            12                            t6                 t6 = 11!=12
+66   decl          t6                            -                             f                  decl f = t6
+67   ;             return                        -                             -                  ; return
+68   ret           a                             -                             -                  return a
+69   func_end      program_3_2                   -                             -                  func_end program_3_2
+70   ;             Function program_3_2 end      -                             -                  ; Function program_3_2 end
+71   func_begin    program_3_3                   -                             -                  func_begin program_3_3:
+72   ;             Function program_3_3 begin    -                             -                  ; Function program_3_3 begin
+73   +             1                             2                             t7                 t7 = 1+2
+74   decl          t7                            -                             a                  decl a = t7
+75   -             3                             4                             t8                 t8 = 3-4
+76   decl          t8                            -                             b                  decl b = t8
+77   +             a                             b                             t9                 t9 = a+b
+78   ;             return                        -                             -                  ; return
+79   ret           t9                            -                             -                  return t9
+80   func_end      program_3_3                   -                             -                  func_end program_3_3
+81   ;             Function program_3_3 end      -                             -                  ; Function program_3_3 end
+82   func_begin    program_3_4                   -                             -                  func_begin program_3_4:
+83   ;             Function program_3_4 begin    -                             -                  ; Function program_3_4 begin
+84   *             2                             3                             t10                t10 = 2*3
+85   *             1                             2                             t11                t11 = 1*2
+86   +             t10                           t11                           t12                t12 = t10+t11
+87   decl          t12                           -                             a                  decl a = t12
+88   /             3                             4                             t13                t13 = 3/4
+89   +             2                             t13                           t14                t14 = 2+t13
+90   +             t14                           1                             t15                t15 = t14+1
+91   decl          t15                           -                             b                  decl b = t15
+92   +             a                             b                             t16                t16 = a+b
+93   ;             return                        -                             -                  ; return
+94   ret           t16                           -                             -                  return t16
+95   func_end      program_3_4                   -                             -                  func_end program_3_4
+96   ;             Function program_3_4 end      -                             -                  ; Function program_3_4 end
+97   func_begin    add                           -                             -                  func_begin add:
+98   ;             Function add begin            -                             -                  ; Function add begin
+99   +             a                             b                             t17                t17 = a+b
+100  ;             return                        -                             -                  ; return
+101  ret           t17                           -                             -                  return t17
+102  func_end      add                           -                             -                  func_end add
+103  ;             Function add end              -                             -                  ; Function add end
+104  func_begin    program_3_5                   -                             -                  func_begin program_3_5:
+105  ;             Function program_3_5 begin    -                             -                  ; Function program_3_5 begin
+106  param         1                             -                             -                  param 1
+107  param         2                             -                             -                  param 2
+108  call          add                           2                             t18                t18 = call add, 2
+109  decl          t18                           -                             x                  decl x = t18
+110  param         3                             -                             -                  param 3
+111  param         4                             -                             -                  param 4
+112  call          add                           2                             t19                t19 = call add, 2
+113  decl          t19                           -                             y                  decl y = t19
+114  +             x                             y                             t20                t20 = x+y
+115  ;             return                        -                             -                  ; return
+116  ret           t20                           -                             -                  return t20
+117  func_end      program_3_5                   -                             -                  func_end program_3_5
+118  ;             Function program_3_5 end      -                             -                  ; Function program_3_5 end
+119  func_begin    program_4_1                   -                             -                  func_begin program_4_1:
+120  ;             Function program_4_1 begin    -                             -                  ; Function program_4_1 begin
+121  >             a                             0                             t21                t21 = a>0
+122  ;             if stmt                       -                             -                  ; if stmt
+123  jz            t21                           else1                         -                  if t21 == 0 goto else1
+124  ;             return                        -                             -                  ; return
+125  ret           1                             -                             -                  return 1
+126  label         else1                         -                             -                  else1:
+127  label         endif2                        -                             -                  endif2:
+128  ;             return                        -                             -                  ; return
+129  ret           0                             -                             -                  return 0
+130  func_end      program_4_1                   -                             -                  func_end program_4_1
+131  ;             Function program_4_1 end      -                             -                  ; Function program_4_1 end
+132  func_begin    program_4_2                   -                             -                  func_begin program_4_2:
+133  ;             Function program_4_2 begin    -                             -                  ; Function program_4_2 begin
+134  >             a                             0                             t22                t22 = a>0
+135  ;             if stmt                       -                             -                  ; if stmt
+136  jz            t22                           else3                         -                  if t22 == 0 goto else3
+137  ;             return                        -                             -                  ; return
+138  ret           1                             -                             -                  return 1
+139  jmp           endif4                        -                             -                  goto endif4
+140  label         else3                         -                             -                  else3:
+141  ;             return                        -                             -                  ; return
+142  ret           0                             -                             -                  return 0
+143  label         endif4                        -                             -                  endif4:
+144  ret           0                             -                             -                  return 0
+145  func_end      program_4_2                   -                             -                  func_end program_4_2
+146  ;             Function program_4_2 end      -                             -                  ; Function program_4_2 end
+147  func_begin    program_4_3                   -                             -                  func_begin program_4_3:
+148  ;             Function program_4_3 begin    -                             -                  ; Function program_4_3 begin
+149  >             a                             0                             t23                t23 = a>0
+150  ;             if stmt                       -                             -                  ; if stmt
+151  jz            t23                           else5                         -                  if t23 == 0 goto else5
+152  +             a                             1                             t24                t24 = a+1
+153  ;             return                        -                             -                  ; return
+154  ret           t24                           -                             -                  return t24
+155  jmp           endif6                        -                             -                  goto endif6
+156  label         else5                         -                             -                  else5:
+157  <             a                             0                             t25                t25 = a<0
+158  ;             if stmt                       -                             -                  ; if stmt
+159  jz            t25                           else7                         -                  if t25 == 0 goto else7
+160  -             a                             1                             t26                t26 = a-1
+161  ;             return                        -                             -                  ; return
+162  ret           t26                           -                             -                  return t26
+163  jmp           endif8                        -                             -                  goto endif8
+164  label         else7                         -                             -                  else7:
+165  ;             return                        -                             -                  ; return
+166  ret           0                             -                             -                  return 0
+167  label         endif8                        -                             -                  endif8:
+168  label         endif6                        -                             -                  endif6:
+169  ret           0                             -                             -                  return 0
+170  func_end      program_4_3                   -                             -                  func_end program_4_3
+171  ;             Function program_4_3 end      -                             -                  ; Function program_4_3 end
+172  func_begin    program_5_1                   -                             -                  func_begin program_5_1:
+173  ;             Function program_5_1 begin    -                             -                  ; Function program_5_1 begin
+174  ;             while loop begin              -                             -                  ; while loop begin
+175  label         while9                        -                             -                  while9:
+176  >             n                             0                             t27                t27 = n>0
+177  jz            t27                           while_end10                   -                  if t27 == 0 goto while_end10
+178  -             n                             1                             t28                t28 = n-1
+179  =             t28                           -                             n                  n = t28
+180  jmp           while9                        -                             -                  goto while9
+181  label         while_end10                   -                             -                  while_end10:
+182  ;             while loop end                -                             -                  ; while loop end
+183  ret           -                             -                             -                  return
+184  func_end      program_5_1                   -                             -                  func_end program_5_1
+185  ;             Function program_5_1 end      -                             -                  ; Function program_5_1 end
+186  func_begin    program_5_2                   -                             -                  func_begin program_5_2:
+187  ;             Function program_5_2 begin    -                             -                  ; Function program_5_2 begin
+188  +             n                             1                             t29                t29 = n+1
+189  ;             for loop: i                   -                             -                  ; for loop: i
+190  =             1                             -                             i                  i = 1
+191  label         for11                         -                             -                  for11:
+192  <             i                             t29                           t30                t30 = i<t29
+193  jz            t30                           for_end12                     -                  if t30 == 0 goto for_end12
+194  -             n                             1                             t31                t31 = n-1
+195  =             t31                           -                             n                  n = t31
+196  label         for_cont13                    -                             -                  for_cont13:
+197  +             i                             1                             t32                t32 = i+1
+198  =             t32                           -                             i                  i = t32
+199  jmp           for11                         -                             -                  goto for11
+200  label         for_end12                     -                             -                  for_end12:
+201  ;             for loop end                  -                             -                  ; for loop end
+202  ret           -                             -                             -                  return
+203  func_end      program_5_2                   -                             -                  func_end program_5_2
+204  ;             Function program_5_2 end      -                             -                  ; Function program_5_2 end
+205  func_begin    program_5_3                   -                             -                  func_begin program_5_3:
+206  ;             Function program_5_3 begin    -                             -                  ; Function program_5_3 begin
+207  ;             loop loop begin               -                             -                  ; loop loop begin
+208  label         loop14                        -                             -                  loop14:
+209  jmp           loop14                        -                             -                  goto loop14
+210  label         loop_end15                    -                             -                  loop_end15:
+211  ;             loop loop end                 -                             -                  ; loop loop end
+212  ret           -                             -                             -                  return
+213  func_end      program_5_3                   -                             -                  func_end program_5_3
+214  ;             Function program_5_3 end      -                             -                  ; Function program_5_3 end
+215  func_begin    program_5_4                   -                             -                  func_begin program_5_4:
+216  ;             Function program_5_4 begin    -                             -                  ; Function program_5_4 begin
+217  ;             while loop begin              -                             -                  ; while loop begin
+218  label         while16                       -                             -                  while16:
+219  ==            1                             0                             t33                t33 = 1==0
+220  jz            t33                           while_end17                   -                  if t33 == 0 goto while_end17
+221  ;             continue                      -                             -                  ; continue
+222  jmp           while16                       -                             -                  goto while16
+223  jmp           while16                       -                             -                  goto while16
+224  label         while_end17                   -                             -                  while_end17:
+225  ;             while loop end                -                             -                  ; while loop end
+226  ;             while loop begin              -                             -                  ; while loop begin
+227  label         while18                       -                             -                  while18:
+228  ==            1                             1                             t34                t34 = 1==1
+229  jz            t34                           while_end19                   -                  if t34 == 0 goto while_end19
+230  ;             break                         -                             -                  ; break
+231  jmp           while_end19                   -                             -                  goto while_end19
+232  jmp           while18                       -                             -                  goto while18
+233  label         while_end19                   -                             -                  while_end19:
+234  ;             while loop end                -                             -                  ; while loop end
+235  ret           -                             -                             -                  return
+236  func_end      program_5_4                   -                             -                  func_end program_5_4
+237  ;             Function program_5_4 end      -                             -                  ; Function program_5_4 end
+238  func_begin    program_6_1                   -                             -                  func_begin program_6_1:
+239  ;             Function program_6_1 begin    -                             -                  ; Function program_6_1 begin
+240  addr          a                             -                             t35                t35 = &a
+241  decl          t35                           -                             ref_a              decl ref_a = t35
+242  ;             return                        -                             -                  ; return
+243  ret           a                             -                             -                  return a
+244  func_end      program_6_1                   -                             -                  func_end program_6_1
+245  ;             Function program_6_1 end      -                             -                  ; Function program_6_1 end
+246  func_begin    program_6_2                   -                             -                  func_begin program_6_2:
+247  ;             Function program_6_2 begin    -                             -                  ; Function program_6_2 begin
+248  addr          a                             -                             t36                t36 = &a
+249  decl          t36                           -                             ref_a              decl ref_a = t36
+250  ret           -                             -                             -                  return
+251  func_end      program_6_2                   -                             -                  func_end program_6_2
+252  ;             Function program_6_2 end      -                             -                  ; Function program_6_2 end
+253  func_begin    program_6_3                   -                             -                  func_begin program_6_3:
+254  ;             Function program_6_3 begin    -                             -                  ; Function program_6_3 begin
+255  addr          a                             -                             t37                t37 = &a
+256  decl          t37                           -                             ref_a              decl ref_a = t37
+257  ret           -                             -                             -                  return
+258  func_end      program_6_3                   -                             -                  func_end program_6_3
+259  ;             Function program_6_3 end      -                             -                  ; Function program_6_3 end
+260  func_begin    program_6_4                   -                             -                  func_begin program_6_4:
+261  ;             Function program_6_4 begin    -                             -                  ; Function program_6_4 begin
+262  =             10                            -                             a                  a = 10
+263  ret           -                             -                             -                  return
+264  func_end      program_6_4                   -                             -                  func_end program_6_4
+265  ;             Function program_6_4 end      -                             -                  ; Function program_6_4 end
+266  func_begin    program_7_1                   -                             -                  func_begin program_7_1:
+267  ;             Function program_7_1 begin    -                             -                  ; Function program_7_1 begin
+268  decl          2                             -                             a                  decl a = 2
+269  decl          3                             -                             b                  decl b = 3
+270  +             a                             b                             t38                t38 = a+b
+271  decl          t38                           -                             x                  decl x = t38
+272  ;             return                        -                             -                  ; return
+273  ret           x                             -                             -                  return x
+274  func_end      program_7_1                   -                             -                  func_end program_7_1
+275  ;             Function program_7_1 end      -                             -                  ; Function program_7_1 end
+276  func_begin    program_7_2                   -                             -                  func_begin program_7_2:
+277  ;             Function program_7_2 begin    -                             -                  ; Function program_7_2 begin
+278  >             a                             0                             t39                t39 = a>0
+279  jz            t39                           else20                        -                  if t39 == 0 goto else20
+280  =             1                             -                             t40                t40 = 1
+281  jmp           endif21                       -                             -                  goto endif21
+282  label         else20                        -                             -                  else20:
+283  =             0                             -                             t40                t40 = 0
+284  label         endif21                       -                             -                  endif21:
+285  decl          t40                           -                             x                  decl x = t40
+286  ;             return                        -                             -                  ; return
+287  ret           x                             -                             -                  return x
+288  func_end      program_7_2                   -                             -                  func_end program_7_2
+289  ;             Function program_7_2 end      -                             -                  ; Function program_7_2 end
+290  func_begin    program_7_3                   -                             -                  func_begin program_7_3:
+291  ;             Function program_7_3 begin    -                             -                  ; Function program_7_3 begin
+292  label         loop22                        -                             -                  loop22:
+293  =             42                            -                             t41                t41 = 42
+294  ;             break                         -                             -                  ; break
+295  jmp           loop_end23                    -                             -                  goto loop_end23
+296  jmp           loop22                        -                             -                  goto loop22
+297  label         loop_end23                    -                             -                  loop_end23:
+298  decl          t41                           -                             x                  decl x = t41
+299  ;             return                        -                             -                  ; return
+300  ret           x                             -                             -                  return x
+301  func_end      program_7_3                   -                             -                  func_end program_7_3
+302  ;             Function program_7_3 end      -                             -                  ; Function program_7_3 end
+303  func_begin    program_7_4                   -                             -                  func_begin program_7_4:
+304  ;             Function program_7_4 begin    -                             -                  ; Function program_7_4 begin
+305  >             1                             0                             t42                t42 = 1>0
+306  jz            t42                           else24                        -                  if t42 == 0 goto else24
+307  =             10                            -                             t43                t43 = 10
+308  jmp           endif25                       -                             -                  goto endif25
+309  label         else24                        -                             -                  else24:
+310  =             0                             -                             t43                t43 = 0
+311  label         endif25                       -                             -                  endif25:
+312  decl          t43                           -                             x                  decl x = t43
+313  ;             return                        -                             -                  ; return
+314  ret           x                             -                             -                  return x
+315  func_end      program_7_4                   -                             -                  func_end program_7_4
+316  ;             Function program_7_4 end      -                             -                  ; Function program_7_4 end
+317  func_begin    program_8_1                   -                             -                  func_begin program_8_1:
+318  ;             Function program_8_1 begin    -                             -                  ; Function program_8_1 begin
+319  decl_noinit   -                             -                             arr                decl arr
+320  ret           -                             -                             -                  return
+321  func_end      program_8_1                   -                             -                  func_end program_8_1
+322  ;             Function program_8_1 end      -                             -                  ; Function program_8_1 end
+323  func_begin    program_8_2                   -                             -                  func_begin program_8_2:
+324  ;             Function program_8_2 begin    -                             -                  ; Function program_8_2 begin
+325  =             1                             -                             t44                t44 = 1
+326  decl          t44                           -                             arr                decl arr = t44
+327  ;             return                        -                             -                  ; return
+328  ret           0                             -                             -                  return 0
+329  func_end      program_8_2                   -                             -                  func_end program_8_2
+330  ;             Function program_8_2 end      -                             -                  ; Function program_8_2 end
+331  func_begin    program_8_3                   -                             -                  func_begin program_8_3:
+332  ;             Function program_8_3 begin    -                             -                  ; Function program_8_3 begin
+333  =             1                             -                             t45                t45 = 1
+334  decl          t45                           -                             arr                decl arr = t45
+335  ;             return                        -                             -                  ; return
+336  ret           0                             -                             -                  return 0
+337  func_end      program_8_3                   -                             -                  func_end program_8_3
+338  ;             Function program_8_3 end      -                             -                  ; Function program_8_3 end
+339  func_begin    program_9_1                   -                             -                  func_begin program_9_1:
+340  ;             Function program_9_1 begin    -                             -                  ; Function program_9_1 begin
+341  decl_noinit   -                             -                             t                  decl t
+342  ret           -                             -                             -                  return
+343  func_end      program_9_1                   -                             -                  func_end program_9_1
+344  ;             Function program_9_1 end      -                             -                  ; Function program_9_1 end
+345  func_begin    program_9_2                   -                             -                  func_begin program_9_2:
+346  ;             Function program_9_2 begin    -                             -                  ; Function program_9_2 begin
+347  decl          2                             -                             t                  decl t = 2
+348  ret           -                             -                             -                  return
+349  func_end      program_9_2                   -                             -                  func_end program_9_2
+350  ;             Function program_9_2 end      -                             -                  ; Function program_9_2 end
+351  func_begin    program_9_3                   -                             -                  func_begin program_9_3:
+352  ;             Function program_9_3 begin    -                             -                  ; Function program_9_3 begin
+353  decl          2                             -                             t                  decl t = 2
+354  decl          0                             -                             x                  decl x = 0
+355  decl          1                             -                             y                  decl y = 1
+356  ret           -                             -                             -                  return
+357  func_end      program_9_3                   -                             -                  func_end program_9_3
+358  ;             Function program_9_3 end      -                             -                  ; Function program_9_3 end
+359  func_begin    fibonacci                     -                             -                  func_begin fibonacci:
+360  ;             Function fibonacci begin      -                             -                  ; Function fibonacci begin
+361  <=            n                             1                             t46                t46 = n<=1
+362  ;             if stmt                       -                             -                  ; if stmt
+363  jz            t46                           else26                        -                  if t46 == 0 goto else26
+364  ;             return                        -                             -                  ; return
+365  ret           n                             -                             -                  return n
+366  label         else26                        -                             -                  else26:
+367  label         endif27                       -                             -                  endif27:
+368  -             n                             1                             t47                t47 = n-1
+369  param         t47                           -                             -                  param t47
+370  call          fibonacci                     1                             t48                t48 = call fibonacci, 1
+371  -             n                             2                             t49                t49 = n-2
+372  param         t49                           -                             -                  param t49
+373  call          fibonacci                     1                             t50                t50 = call fibonacci, 1
+374  +             t48                           t50                           t51                t51 = t48+t50
+375  ;             return                        -                             -                  ; return
+376  ret           t51                           -                             -                  return t51
+377  func_end      fibonacci                     -                             -                  func_end fibonacci
+378  ;             Function fibonacci end        -                             -                  ; Function fibonacci end
+379  func_begin    main                          -                             -                  func_begin main:
+380  ;             Function main begin           -                             -                  ; Function main begin
+381  decl          0                             -                             i                  decl i = 0
+382  ;             while loop begin              -                             -                  ; while loop begin
+383  label         while28                       -                             -                  while28:
+384  <             i                             10                            t52                t52 = i<10
+385  jz            t52                           while_end29                   -                  if t52 == 0 goto while_end29
+386  +             i                             1                             t53                t53 = i+1
+387  =             t53                           -                             i                  i = t53
+388  jmp           while28                       -                             -                  goto while28
+389  label         while_end29                   -                             -                  while_end29:
+390  ;             while loop end                -                             -                  ; while loop end
+391  param         10                            -                             -                  param 10
+392  call          fibonacci                     1                             t54                t54 = call fibonacci, 1
+393  decl          t54                           -                             result             decl result = t54
+394  ;             return                        -                             -                  ; return
+395  ret           result                        -                             -                  return result
+396  func_end      main                          -                             -                  func_end main
+397  ;             Function main end             -                             -                  ; Function main end
+==============================================================================================================
+
+@@@DONE@@@

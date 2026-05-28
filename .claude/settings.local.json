@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir \"C:\\Users\\12308\\Desktop\\编译原理-中间代码生成器\" /B)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

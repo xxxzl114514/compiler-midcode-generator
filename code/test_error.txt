@@ -1,0 +1,155 @@
+// ============================================================
+// 语义错误测试程序
+// 每个函数展示一种特定的语义错误
+// 语义分析器应正确诊断并报告所有这些错误
+// ============================================================
+
+// -------------------- 错误1: 使用未声明的变量 --------------------
+fn test_undeclared_var() -> i32 {
+    // ERROR: 'x' 未声明
+    return x;
+}
+
+// -------------------- 错误2: 重复变量声明（同一作用域） --------------------
+fn test_redeclared_var() {
+    let mut a = 1;
+    // ERROR: 'a' 已在此作用域中声明
+    let mut a = 2;
+}
+
+// -------------------- 错误3: 重复函数定义 --------------------
+fn test_dup_func() { }
+// ERROR: 函数 'test_dup_func' 重复定义
+// fn test_dup_func() { }
+
+// (注：重复函数在一遍扫描中无法测试，因需两个同名函数定义)
+
+// -------------------- 错误4: 对不可变变量赋值 --------------------
+fn test_immutable_assign() {
+    let a = 1;
+    // ERROR: 不能对不可变变量 'a' 赋值
+    a = 2;
+}
+
+// -------------------- 错误5: 类型不匹配 - 赋值 --------------------
+fn test_type_mismatch_assign() {
+    let a = 1;
+    let ref_b = &a;
+    // ERROR: 不能将 &i32 赋给 i32 类型的变量
+    let c: i32 = ref_b;
+}
+
+// -------------------- 错误6: 调用未声明的函数 --------------------
+fn test_undeclared_func() -> i32 {
+    // ERROR: 调用了未声明的函数 'nonexistent'
+    return nonexistent(1, 2);
+}
+
+// -------------------- 错误7: 函数调用参数数量不匹配 --------------------
+fn add_two(a: i32, b: i32) -> i32 {
+    return a + b;
+}
+
+fn test_wrong_arg_count() -> i32 {
+    // ERROR: 函数 'add_two' 需要 2 个参数，但传入了 3 个
+    return add_two(1, 2, 3);
+}
+
+// -------------------- 错误8: break 在循环外使用 --------------------
+fn test_break_outside_loop() {
+    // ERROR: 'break' 不能在循环外使用
+    break;
+}
+
+// -------------------- 错误9: continue 在循环外使用 --------------------
+fn test_continue_outside_loop() {
+    // ERROR: 'continue' 不能在循环外使用
+    continue;
+}
+
+// -------------------- 错误10: 返回类型不匹配 --------------------
+fn test_return_type_mismatch() -> i32 {
+    let a = 1;
+    let ref_b = &a;
+    // WARNING: 函数期望返回 i32 但实际返回 &i32
+    return ref_b;
+}
+
+// -------------------- 错误11: 缺少 return 语句 --------------------
+fn test_missing_return() -> i32 {
+    let a = 1;
+    // ERROR: 函数声明了返回类型 i32 但没有 return 语句
+}
+
+// -------------------- 错误12: 未初始化变量使用 --------------------
+fn test_uninitialized_use() -> i32 {
+    let mut a;
+    // WARNING: 变量 'a' 可能在被使用前未初始化
+    let b = a + 1;
+    return b;
+}
+
+// -------------------- 错误13: 算术运算类型不匹配 --------------------
+fn test_arithmetic_type_mismatch() -> i32 {
+    let a = 1;
+    let ref_b = &a;
+    // ERROR: 不能对 &i32 类型进行算术运算
+    return a + ref_b;
+}
+
+// -------------------- 错误14: 对非引用类型解引用 --------------------
+fn test_deref_non_ref() -> i32 {
+    let a = 42;
+    // ERROR: 不能对非引用类型 'i32' 进行解引用
+    let b = *a;
+    return b;
+}
+
+// -------------------- 错误15: 对非数组类型使用下标 --------------------
+fn test_index_non_array() -> i32 {
+    let a = 42;
+    // ERROR: 不能对非数组类型进行下标访问
+    return a[0];
+}
+
+// -------------------- 错误16: 将不可变变量绑定为可变引用 --------------------
+fn test_immut_to_mut_ref() {
+    let a = 10;
+    // ERROR: 不能将不可变变量 'a' 作为可变引用借出
+    let ref_a = &mut a;
+}
+
+// -------------------- 正确函数（用于测试调用） --------------------
+fn valid_func(mut x: i32) -> i32 {
+    x = x + 1;
+    return x;
+}
+
+// ============================================================
+// 综合测试：正确代码不应产生任何语义错误
+// ============================================================
+
+fn valid_while_loop(mut n: i32) {
+    while n > 0 {
+        n = n - 1;
+        if n == 5 {
+            break;
+        }
+        if n == 3 {
+            continue;
+        }
+    }
+}
+
+fn valid_if_else(a: i32) -> i32 {
+    if a > 0 { return 1; }
+    else if a < 0 { return -1; }
+    else { return 0; }
+}
+
+fn valid_for_loop(mut n: i32) {
+    for mut i in 1..n+1 {
+        n = n - 1;
+    }
+}
+#
